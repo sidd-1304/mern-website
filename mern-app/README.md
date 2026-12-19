@@ -1,56 +1,126 @@
-Code0 changed the following:
-
-App.jsx
-Added an all, active, or completed filter state.
-Added task counts:
-Total tasks
-Active tasks
-Completed tasks
-Added All, Active, and Completed buttons.
-Highlights the selected filter.
-Displays filter-specific empty messages:
-“No tasks yet”
-“No active tasks”
-“No completed tasks”
-Added aria-pressed for accessibility.
-Uses visibleTasks instead of always rendering every task.
-index.css
-Styled the filter controls.
-Added active-filter colors.
-Added rounded task-count badges.
-Preserved dark-mode support.
-
 # MERN Task Manager
 
-MongoDB + Express + React (Vite) + Node.
+MERN Task Manager is a full-stack task management application built with MongoDB, Express, React, and Node.js. It allows users to create, complete, filter, and delete tasks through a responsive web interface, with task data persisted in MongoDB.
 
-## Prerequisites
-- Node.js 18+
-- MongoDB running locally, or a MongoDB Atlas connection string
+## Features and functionality
 
-## Setup
+- Create tasks with a title.
+- Mark tasks as active or completed.
+- Filter tasks by **All**, **Active**, or **Completed**.
+- View total, active, and completed task counts.
+- Delete tasks when they are no longer needed.
+- Display clear empty states and loading/error feedback.
+- Use accessible controls, including keyboard focus styles and `aria-pressed` filter states.
+- Support light and dark display modes.
 
-### 1. Server
+## Technologies used
+
+- **Frontend:** React 18, Vite
+- **Backend:** Node.js, Express
+- **Database:** MongoDB, Mongoose
+- **Development tools:** Nodemon
+- **Supporting libraries:** CORS, dotenv
+
+## Application architecture
+
+The application uses a client-server architecture:
+
+- **React/Vite client:** Provides the task interface and communicates with the backend through `/api` requests.
+- **Express API:** Handles task CRUD operations and application configuration.
+- **MongoDB/Mongoose:** Stores task titles and completion status.
+
+### API endpoints
+
+| Method | Route | Description |
+| --- | --- | --- |
+| `GET` | `/api/tasks` | Returns all tasks, newest first |
+| `POST` | `/api/tasks` | Creates a task |
+| `PUT` | `/api/tasks/:id` | Updates a task |
+| `DELETE` | `/api/tasks/:id` | Deletes a task |
+
+## Setup and installation instructions
+
+### Prerequisites
+
+- Node.js 18 or later
+- npm
+- MongoDB running locally or a MongoDB Atlas connection string
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/sidd-1304/mern-website.git
+cd mern-website/mern-app
+```
+
+### 2. Configure and install the server
+
 ```bash
 cd server
 npm install
-cp .env.example .env     # edit MONGO_URI if needed
-npm run dev              # http://localhost:5000
+cp .env.example .env
 ```
 
-### 2. Client (new terminal)
+Update `MONGO_URI` in `server/.env` if you are not using the local MongoDB database:
+
+```env
+PORT=5000
+MONGO_URI=mongodb://127.0.0.1:27017/mern-tasks
+```
+
+### 3. Install the client
+
+Open a second terminal:
+
+```bash
+cd mern-website/mern-app/client
+npm install
+```
+
+## Instructions to run the application
+
+Start MongoDB, then run the backend:
+
+```bash
+cd server
+npm run dev
+```
+
+The API will be available at `http://localhost:5000`.
+
+In another terminal, start the frontend:
+
 ```bash
 cd client
-npm install
-npm run dev              # http://localhost:3000
+npm run dev
 ```
 
-The Vite dev server proxies `/api` requests to the Express server.
+Open `http://localhost:3000` in your browser. The Vite development server proxies `/api` requests to the Express server on port `5000`.
 
-## API
-| Method | Route            | Description      |
-|--------|------------------|------------------|
-| GET    | /api/tasks       | List all tasks   |
-| POST   | /api/tasks       | Create a task    |
-| PUT    | /api/tasks/:id   | Update a task    |
-| DELETE | /api/tasks/:id   | Delete a task    |
+To create a production client build:
+
+```bash
+cd client
+npm run build
+```
+
+## Screenshots or short demonstration
+
+Add screenshots or a short demo here after running the application. Suggested captures:
+
+- The task dashboard with the add-task form and task counts.
+- The All, Active, and Completed filters.
+- A task marked as completed.
+- The mobile or dark-mode layout.
+
+## AI development experience
+
+I used Code0 as an AI development assistant throughout the project to implement features, resolve implementation details, and improve the user interface. Code0 helped accelerate development while I reviewed, tested, and adjusted the generated changes.
+
+### Specific tasks completed with Code0
+
+1. Added task-filter controls for All, Active, and Completed views.
+2. Added total, active, and completed task counts.
+3. Implemented filter-specific empty states and selected-filter styling.
+4. Improved accessibility by adding `aria-pressed` attributes and visible keyboard focus styles.
+5. Added filter badges and responsive styling while preserving light and dark mode support.

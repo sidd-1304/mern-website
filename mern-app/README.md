@@ -107,6 +107,8 @@ npm run build
 ## Screenshots or short demonstration
 
 Add screenshots or a short demo here after running the application. Suggested captures:
+<img width="2556" height="1430" alt="image" src="https://github.com/user-attachments/assets/50719070-35cb-4e59-a3de-9216820e8182" />
+
 
 - The task dashboard with the add-task form and task counts.
 - The All, Active, and Completed filters.

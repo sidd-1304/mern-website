@@ -1,3 +1,25 @@
+Code0 changed the following:
+
+App.jsx
+Added an all, active, or completed filter state.
+Added task counts:
+Total tasks
+Active tasks
+Completed tasks
+Added All, Active, and Completed buttons.
+Highlights the selected filter.
+Displays filter-specific empty messages:
+“No tasks yet”
+“No active tasks”
+“No completed tasks”
+Added aria-pressed for accessibility.
+Uses visibleTasks instead of always rendering every task.
+index.css
+Styled the filter controls.
+Added active-filter colors.
+Added rounded task-count badges.
+Preserved dark-mode support.
+
 # MERN Task Manager
 
 MongoDB + Express + React (Vite) + Node.
